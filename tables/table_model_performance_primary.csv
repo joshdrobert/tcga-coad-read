@@ -1,0 +1,2 @@
+model,n_train,n_validation,events_validation,auroc,auprc,brier
+logistic_interpretable_clinical_only,364,122,25,0.6404123711340206,0.3289354853212511,0.2302997961058304

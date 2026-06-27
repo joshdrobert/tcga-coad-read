@@ -1,0 +1,55 @@
+variable,level,n
+sex,MALE,251
+sex,FEMALE,234
+sex,Missing,1
+vital_status,Alive,384
+vital_status,Alive|Dead,56
+vital_status,Dead,45
+vital_status,Missing,1
+pathologic_stage,Stage IIA,130
+pathologic_stage,Stage I,85
+pathologic_stage,Stage IIIB,68
+pathologic_stage,Stage IV,49
+pathologic_stage,Stage IIIC,46
+pathologic_stage,Stage II,29
+pathologic_stage,Stage IVA,20
+pathologic_stage,Stage III,19
+pathologic_stage,Missing,16
+pathologic_stage,Stage IIIA,13
+pathologic_stage,Stage IIB,8
+pathologic_stage,Stage IIC,2
+pathologic_stage,Stage IVB,1
+pathologic_t,T3,332
+pathologic_t,T2,85
+pathologic_t,T4,24
+pathologic_t,T4a,21
+pathologic_t,T1,16
+pathologic_t,T4b,6
+pathologic_t,Missing,2
+pathologic_n,N0,266
+pathologic_n,N1,91
+pathologic_n,N2,68
+pathologic_n,N2b,17
+pathologic_n,N1b,16
+pathologic_n,N1a,13
+pathologic_n,N2a,10
+pathologic_n,Missing,2
+pathologic_n,NX,2
+pathologic_n,N1c,1
+pathologic_m,M0,358
+pathologic_m,M1,58
+pathologic_m,MX,51
+pathologic_m,M1a,10
+pathologic_m,Missing,8
+pathologic_m,M1b,1
+histologic_grade,Missing,486
+primary_site,Rectum,113
+primary_site,Sigmoid Colon,110
+primary_site,Cecum,69
+primary_site,Ascending Colon,64
+primary_site,Rectosigmoid Junction,51
+primary_site,Transverse Colon,24
+primary_site,Missing,17
+primary_site,Descending Colon,17
+primary_site,Hepatic Flexure,17
+primary_site,Splenic Flexure,4

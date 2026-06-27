@@ -1,0 +1,2 @@
+model,n_train,n_validation,events_validation,auroc,auprc,brier
+logistic_interpretable,364,122,25,0.5938144329896907,0.2954279770652838,0.2379862883087385

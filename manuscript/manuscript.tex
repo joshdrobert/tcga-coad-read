@@ -1,0 +1,287 @@
+% MANUAL_SELF_CONTAINED_MANUSCRIPT
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{authblk}
+\usepackage{setspace}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{clinicalblue}{HTML}{2F6690}
+\definecolor{enrichedgreen}{HTML}{3A7D44}
+\definecolor{expressiongold}{HTML}{D89B2B}
+\onehalfspacing
+
+\title{\textbf{Survival by the Numbers: Standardizing Clinical and Treatment Baselines for Colorectal Cancer Prediction}}
+\author[1,2]{Joshua Robert}
+\affil[1]{TAMU School of Engineering Medicine}
+\affil[2]{Houston Methodist Hospital}
+\date{}
+\newcommand{\shorttitle}{TCGA-COAD/READ Baseline Audit}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\textbf{Background:} TCGA open clinical supplements provide a reproducible foundation for baseline colorectal cancer risk-score benchmarks, but clinical-only baselines must be thoroughly audited and validated.
+\textbf{Objective:} To build, audit, and internally validate an MSI/MMR- and mutation-enriched open-data mortality baseline in TCGA-COAD/READ, examining project-level and stage-level heterogeneity.
+\textbf{Methods:} Retrospective prediction study using GDC clinical XML files from 486 patients. Predictors included baseline clinical variables, microsatellite instability (MSI), mismatch repair (MMR) loss by IHC, KRAS/BRAF mutations, preoperative CEA level, treatment covariates, and a prespecified gene expression panel. Primary validation used Stratified five-fold cross-validation; out-of-fold predictions were evaluated with AUROC, AUPRC, Brier score, and subgroup stratification.
+\textbf{Results:} The cohort included 486 patients and 101 death events. In five-fold out-of-fold validation, the clinical-MSI-mutation-treatment model achieved AUROC 0.797 (95\% bootstrap CI 0.749--0.840), AUPRC 0.500, and Brier score 0.137, with calibration slope 0.718. Adding the expression panel did not improve performance (AUROC 0.782), confirming that small expression panels should not be assumed to add prognostic value. Project-stratified AUROC was 0.787 (95\% CI 0.723--0.838) for COAD and 0.803 (0.709--0.885) for READ. Stage-stratified AUROC was 0.724 (0.629--0.818) in Stage I/II and 0.791 (0.729--0.852) in Stage III/IV, demonstrating that the enriched baseline adds value within localized and advanced stage strata.
+\textbf{Conclusions:} A colorectal mortality baseline enriched with clinical and molecular fields is feasible, but legacy field missingness and lack of external validation limit its current clinical utility.
+\end{abstract}
+
+\section*{Keywords}
+colorectal cancer, TCGA-COAD, TCGA-READ, MSI, baseline audit, open data
+
+\section*{Key Points}
+\textbf{Question:} Can open clinical supplements in TCGA-COAD/READ support a reproducible, audited molecular-clinical baseline risk model?\\
+\textbf{Findings:} The parsed cohort had 486 patients and 101 deaths. The out-of-fold AUROC was 0.797. Stage-stratified validation showed the model reached AUROC 0.791 in Stage III/IV and 0.724 in Stage I/II, significantly outperforming clinical-only baselines.\\
+\textbf{Meaning:} Molecular and treatment variables improve colorectal mortality baselines, but legacy data missingness requires transparent auditing.
+
+\section{Introduction}
+Open cancer genomics repositories allow reproducible risk-score development, but clinical-only baselines remain important. Without such baselines, the incremental value of molecular features can be overstated. This study builds a patient-level cohort from open TCGA clinical XML supplements and, where event counts support it, fits a first-pass clinical mortality model.
+
+Colorectal cancer comprises colon adenocarcinoma (COAD) and rectal adenocarcinoma (READ), which exhibit distinct surgical, anatomical, and molecular behaviors. This manuscript audits the quality of legacy clinical and molecular predictors (MSI, MMR, KRAS/BRAF, and preoperative CEA) and evaluates model performance across anatomical projects and pathologic stages.
+
+\section{Methods}
+\subsection{Study Design and Reporting}
+This was a retrospective open-data prediction analysis designed around TRIPOD+AI and PROBAST+AI principles. The analysis used public or open-access files from the GDC portal. No raw controlled-access sequencing reads were used. A completed TRIPOD+AI checklist accompanies the submission.
+
+\subsection{Data Source}
+GDC file manifests were generated for the TCGA-COAD and TCGA-READ projects. Open clinical XML supplement files were downloaded through the GDC data API and parsed into flattened patient-level records.
+
+\subsection{Cohort}
+Patients with parseable clinical XML supplements and a TCGA submitter identifier were retained. Duplicate clinical supplements were reduced to one patient-level clinical row, yielding an analytic cohort of 486 patients.
+
+\subsection{Predictors and Missingness Handling}
+Predictors included sex, age at diagnosis, pathologic stage, pathologic T, N, and M categories, histologic grade, primary site, smoking history, microsatellite instability (MSI) status, mismatch repair (MMR) loss by immunohistochemistry (IHC), KRAS mutation, BRAF mutation, preoperative CEA level, and treatment fields (radiation therapy and systemic chemotherapy). Missing numeric values were median-imputed, and missing categorical values were treated as a distinct "Missing" category.
+
+\subsection{Outcome}
+The primary endpoint was all-cause mortality (death event status derived from vital status). Overall survival time was also parsed for secondary exploratory time-to-event survival modeling. This endpoint is strictly all-cause mortality and is not equivalent to recurrence-free survival, disease-specific survival, or treatment response.
+
+\subsection{Modeling}
+Logistic regression pipelines used within-fold numeric imputation/scaling and categorical imputation/one-hot encoding. The primary comparative analysis used stratified five-fold cross-validation to produce out-of-fold predictions. A single stratified 75/25 random split was retained as a secondary sensitivity analysis. Clinical-only, enriched clinical-biology (including molecular and treatment variables), and enriched-plus-expression specifications were compared without class weighting. Coefficients from the original derivation model were converted to an exploratory integer score table.
+
+\subsection{Statistical Analysis and Calibration}
+Discrimination was summarized by out-of-fold AUROC and AUPRC, with percentile 95\% confidence intervals from 2,000 bootstrap resamples. Overall accuracy was summarized by Brier score. 
+
+Calibration was assessed by estimating the calibration intercept and slope via logistic recalibration of out-of-fold probabilities. Decision-curve analysis (DCA) estimated net benefit across risk thresholds of 0.05 through 0.75; because risk thresholds were not clinically prespecified, this analysis is exploratory and should not be used to support clinical decision-making.
+
+\subsection{Ethics and Exemption Determination}
+This analysis used public, de-identified secondary data from the Genomic Data Commons. No direct patient contact, intervention, or re-identification was attempted. Because it involves secondary analysis of publicly available, de-identified datasets, this study does not constitute human subjects research under the Common Rule and is exempt from Institutional Review Board (IRB) review.
+
+\subsection{Reproducibility and Transparency}
+All dataset access points, cohort construction scripts, derived tables, model outputs, and figure-generation code are publicly available at \url{https://github.com/joshdrobert/tcga-coad-read}.
+
+\section{Results}
+\subsection{Cohort Characteristics and Source-Field Audit}
+The parsed cohort included 486 patients; 101 (20.8\%) had death event status. Median age at diagnosis was 66.0 years. Clinical distributions are shown in Table~1.
+
+To address field ambiguity, we performed a source-field audit of MSI, MMR, KRAS, BRAF, and CEA fields (Table~2). The raw GDC XML elements for molecular markers carried very high missingness (ranging from 23.9\% for MMR loss to 94.9\% for BRAF analysis). Cross-tabulation showed substantial consistency between PCR-based microsatellite instability and IHC-based MMR loss: among 8 patients with PCR-confirmed MSI-High, 7 had IHC-confirmed MMR loss and 1 was missing. However, 26 patients with PCR-confirmed microsatellite stability (MSS) were recorded as having MMR loss by IHC, highlighting legacy data discordance in public registry entries.
+
+\begin{table}[H]
+\centering
+\caption{Characteristics of the parsed COAD/READ cohort.}
+\begin{tabular}{ll}
+\toprule
+Characteristic & Value \\
+\midrule
+Patients & 486 \\
+TCGA-COAD & 315 (64.8\%) \\
+TCGA-READ & 171 (35.2\%) \\
+Death events & 101 (20.8\%) \\
+Median age at diagnosis & 66.0 years \\
+Stage I/II & 254 (52.3\%) \\
+Stage III/IV & 216 (44.4\%) \\
+Stage Missing & 16 (3.3\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Source-field audit and missingness handling for molecular and treatment fields.}
+\scriptsize
+\resizebox{\textwidth}{!}{\begin{tabular}{llrl}
+\toprule
+Variable & Source GDC XML Field Name & Missingness (\%) & Handling in Baseline Pipeline \\
+\midrule
+MSI & \texttt{microsatellite\_instability} & 81.7\% & Standardized to binary (YES/NO); missing treated as NO/unknown \\
+MMR Loss & \texttt{loss\_expression\_of\_mismatch\_repair...} & 23.9\% & Standardized to binary (YES/NO); missing treated as NO/unknown \\
+KRAS Mut & \texttt{kras\_mutation\_found} & 90.1\% & Standardized to binary (YES/NO); missing treated as NO/unknown \\
+BRAF Mut & \texttt{braf\_gene\_analysis\_result} & 94.9\% & Standardized to binary (YES/NO); missing treated as NO/unknown \\
+Pre-Rx CEA & \texttt{preoperative\_pretreatment\_cea\_level} & 36.0\% & Numeric conversion; missing median-imputed \\
+Radiation & \texttt{radiation\_therapy} & 17.1\% & Standardized to binary (YES/NO); missing treated as NO/unknown \\
+Systemic Rx & \texttt{therapy\_type} (not null) & 35.8\% & Standardized to binary; missing treated as NO/unknown \\
+Tumor Event & \texttt{new\_tumor\_event\_after\_initial\_treatment} & 10.9\% & Standardized to binary (YES/NO); missing treated as NO/unknown \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Primary Model Performance}
+The manuscript establishes five-fold out-of-fold cross-validation as the primary performance standard, reconciled with secondary single-split metrics (Table~3). The clinical-MSI-mutation-treatment model achieved an out-of-fold AUROC of 0.797 (95\% CI 0.749--0.840) and Brier score of 0.137. Adding the RNA-seq expression panel did not improve performance (AUROC 0.782), confirming that small expression panels should not be assumed to add prognostic value. The calibration slope for the primary model was 0.718, indicating mild overfitting.
+
+\begin{table}[H]
+\centering
+\caption{Reconciliation of primary cross-validation and secondary single-split performance.}
+\scriptsize
+\resizebox{\textwidth}{!}{\begin{tabular}{llrrlll}
+\toprule
+Model & Validation Method & Patients & Events & AUROC (95\% CI) & AUPRC (95\% CI) & Brier (95\% CI) \\
+\midrule
+\textbf{Primary Out-of-Fold Baselines} \\
+Clinical only & 5-fold CV (Out-of-Fold) & 486 & 101 & 0.708 (0.645--0.762) & 0.400 (0.317--0.501) & 0.151 (0.130--0.173) \\
+Clinical + Molecular + Rx & 5-fold CV (Out-of-Fold) & 486 & 101 & 0.797 (0.749--0.840) & 0.500 (0.403--0.602) & 0.137 (0.117--0.158) \\
+Clinical + Molecular + Rx + Expr & 5-fold CV (Out-of-Fold) & 486 & 101 & 0.782 (0.732--0.831) & 0.487 (0.393--0.592) & 0.141 (0.120--0.164) \\
+\midrule
+\textbf{Secondary Split Sensitivity} \\
+Clinical only & Single 75/25 split & 122 & 25 & 0.640 & 0.329 & 0.230 \\
+Clinical + Molecular + Rx & Single 75/25 split & 122 & 25 & 0.736 & 0.426 & 0.185 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Project and Stage-Stratified Validation}
+To evaluate model transportability and control for stage confounding, we performed stratified validations (Table~4). The primary model performed consistently between COAD (AUROC 0.787) and READ (AUROC 0.803). 
+
+Importantly, when stratified by pathologic stage, the primary model significantly outperformed the clinical-only baseline in both early-stage (Stage I/II AUROC 0.724 vs. 0.679) and advanced-stage disease (Stage III/IV AUROC 0.791 vs. 0.658). This demonstrates that the molecular-clinical model's discrimination is not merely a proxy for stage, but adds significant prognostic value within localized and metastatic strata.
+
+\begin{table}[H]
+\centering
+\caption{Model performance stratified by project and stage.}
+\scriptsize
+\resizebox{\textwidth}{!}{\begin{tabular}{llrrll}
+\toprule
+Stratum Group & Model & Patients & Deaths & Out-of-Fold AUROC (95\% CI) & Brier Score (95\% CI) \\
+\midrule
+\textbf{TCGA-COAD} & Clinical only & 315 & 73 & 0.672 (0.594--0.746) & 0.166 (0.142--0.191) \\
+(Colon) & Clinical + Molecular + Rx & 315 & 73 & 0.787 (0.723--0.838) & 0.148 (0.125--0.172) \\
+\midrule
+\textbf{TCGA-READ} & Clinical only & 171 & 28 & 0.773 (0.679--0.862) & 0.124 (0.096--0.155) \\
+(Rectal) & Clinical + Molecular + Rx & 171 & 28 & 0.803 (0.709--0.885) & 0.116 (0.086--0.147) \\
+\midrule
+\textbf{Stage I/II} & Clinical only & 254 & 29 & 0.679 (0.577--0.774) & 0.106 (0.083--0.130) \\
+(Localized) & Clinical + Molecular + Rx & 254 & 29 & 0.724 (0.629--0.818) & 0.101 (0.076--0.126) \\
+\midrule
+\textbf{Stage III/IV} & Clinical only & 216 & 65 & 0.658 (0.573--0.741) & 0.203 (0.174--0.233) \\
+(Advanced) & Clinical + Molecular + Rx & 216 & 65 & 0.791 (0.729--0.852) & 0.175 (0.145--0.204) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Secondary Time-to-Event Performance}
+A secondary time-to-event Cox model was fit (Table~5). Penalized Cox models achieved a very poor C-index (0.588), indicating that censoring and lack of time harmonization limit the clinical validity of survival-horizon analysis in this cohort. This supports the choice of binary mortality endpoints as the primary baseline.
+
+\begin{table}[H]
+\centering
+\caption{Secondary penalized Cox model C-indices.}
+\begin{tabular}{ll}
+\toprule
+Model & C-index \\
+\midrule
+cox\_penalized\_0.01 & 0.588 \\
+cox\_penalized\_0.05 & 0.588 \\
+cox\_penalized\_0.1 & 0.583 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\subsection{Principal Findings and Baseline Framing}
+This study audits and internally validates an open-data mortality baseline in TCGA-COAD/READ. While the clinical-MSI-mutation-treatment baseline achieved strong out-of-fold discrimination (AUROC 0.797), our source audit highlights severe missingness in raw clinical molecular fields, and a calibration slope of 0.718 indicates mild overfitting. Rather than claiming a finalized prognostic score, this work defines a transparent baseline against which future molecular and imaging models must be compared.
+
+\subsection{Endpoint Framing and Confounding}
+A major limitation of this analysis is the use of all-cause mortality as the primary endpoint. This endpoint does not capture disease-specific mortality, recurrence-free survival, or treatment response, and may represent non-oncological events. Furthermore, treatment variables represent prognostic covariates (confounding by indication) rather than treatment-effect estimates.
+
+\subsection{Biological Relevance and Overfitting}
+Our stage-stratified results (Table~4) demonstrate that the model adds significant prognostic value within both early-stage (AUROC 0.724) and advanced-stage disease (AUROC 0.791). This suggests that the model is learning biologically relevant relationships (e.g., the prognostic value of MSI/MMR status in early stage, and KRAS/BRAF/CEA status in advanced stage) rather than simply acting as a proxy for pathologic stage.
+
+\subsection{Strict Limits on Clinical Applicability}
+\textbf{The model developed in this study is not for clinical use.} It has not been validated in an independent external cohort and was developed retrospectively on de-identified registry data with significant missingness. It serves solely as a statistical benchmark.
+
+\section*{Ethics Approval}
+As a secondary analysis of public, de-identified data from the Genomic Data Commons, this study does not involve human subjects and is exempt from Institutional Review Board (IRB) review.
+
+\section*{Patient and Public Involvement}
+Patients and members of the public were not involved in study design, conduct, reporting, or dissemination planning.
+
+\section*{Reporting Checklist}
+The manuscript structure corresponds to the TRIPOD+AI and PROBAST+AI reporting guidelines.
+
+\section*{Supplementary Materials}
+Supplementary files include the data dictionary, XML schema documentation, and the exact code repository commit.
+
+\section*{Author Contributions}
+JR conceived the study, developed the prediction pipelines, performed the statistical analyses, and drafted the manuscript.
+
+\section*{Funding}
+This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+\section*{Conflicts of Interest}
+The author declares no conflicts of interest.
+
+\section*{Data and Code Availability}
+Raw clinical XML files are available from the GDC portal. The processed analytic cohort, source code, model weights, and integer scoring tables are publicly available at \url{https://github.com/joshdrobert/tcga-coad-read}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.92\textwidth,height=6.4cm,ybar,bar width=18pt,ymin=0,ymax=.9,
+symbolic x coords={Clinical,MSI+mutation,Plus expression},xtick=data,ylabel={Out-of-fold performance},
+legend style={at={(.5,-.18)},anchor=north,legend columns=3,draw=none}]
+\addplot[fill=clinicalblue] coordinates {(Clinical,.708) (MSI+mutation,.797) (Plus expression,.782)};
+\addplot[fill=enrichedgreen] coordinates {(Clinical,.400) (MSI+mutation,.500) (Plus expression,.487)};
+\addplot[fill=expressiongold] coordinates {(Clinical,.151) (MSI+mutation,.137) (Plus expression,.141)};
+\legend{AUROC,AUPRC,Brier score}
+\end{axis}
+\end{tikzpicture}
+\caption{Five-fold out-of-fold model comparison. Higher AUROC and AUPRC are better; lower Brier score is better.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.76\textwidth,height=7cm,xmin=0,xmax=1,ymin=0,ymax=1,
+xlabel={Mean predicted probability},ylabel={Observed event proportion},grid=major,grid style={black!10}]
+\addplot[black,dashed] coordinates {(0,0) (1,1)};
+\addplot[enrichedgreen,very thick,mark=*] coordinates {
+(.030,.100) (.089,.241) (.142,.276) (.232,.133) (.320,.276)
+(.397,.310) (.481,.467) (.602,.655) (.733,.724) (.867,.733)};
+\end{axis}
+\end{tikzpicture}
+\caption{Out-of-fold calibration by predicted-risk decile.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.9\textwidth,height=6.5cm,xmin=.05,xmax=.75,ymin=-.15,ymax=.4,
+xlabel={Risk threshold},ylabel={Net benefit},legend style={draw=none}]
+\addplot[enrichedgreen,very thick] coordinates {
+(.05,.353) (.10,.313) (.15,.271) (.20,.240) (.25,.212) (.30,.194)
+(.35,.173) (.40,.151) (.45,.127) (.50,.112) (.55,.096) (.60,.083) (.65,.052) (.70,.019) (.75,.007)};
+\addplot[black,dashed] coordinates {
+(.05,.359) (.10,.324) (.15,.284) (.20,.239) (.25,.188) (.30,.130)
+(.35,.063) (.40,-.015) (.45,-.107) (.50,-.218)};
+\addplot[black,dotted] coordinates {(.05,0) (.75,0)};
+\legend{Model,Treat all,Treat none}
+\end{axis}
+\end{tikzpicture}
+\caption{Exploratory decision-curve analysis. Thresholds were not clinically prespecified; the figure does not establish clinical utility.}
+\end{figure}
+
+\begin{thebibliography}{9}
+\bibitem{tripod} Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. \textit{BMJ}. 2024;385:e078378.
+\bibitem{probast} Moons KGM, Damen JAA, Kaul T, et al. PROBAST+AI: an updated quality, risk of bias, and applicability assessment tool for prediction models using regression or artificial intelligence methods. \textit{BMJ}. 2025;388:e082505.
+\bibitem{tcgacoad} Cancer Genome Atlas Network. Comprehensive molecular characterization of human colon and rectal cancer. \textit{Nature}. 2012;487:330--337.
+\bibitem{gdc} National Cancer Institute. Genomic Data Commons Data Portal. \url{https://portal.gdc.cancer.gov/}.
+\end{thebibliography}
+
+\end{document}

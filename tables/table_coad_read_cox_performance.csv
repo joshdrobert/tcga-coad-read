@@ -1,0 +1,6 @@
+model,penalizer,n_train,n_validation,events_validation,c_index
+cox_penalized_0.01,0.01,101,34,24,0.4353932584269663
+cox_penalized_0.05,0.05,101,34,24,0.4353932584269663
+cox_penalized_0.1,0.1,101,34,24,0.43258426966292135
+cox_penalized_0.5,0.5,101,34,24,0.42696629213483145
+cox_penalized_1.0,1.0,101,34,24,0.40730337078651685

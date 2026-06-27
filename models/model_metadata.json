@@ -1,0 +1,27 @@
+{
+  "predictors": [
+    "project_id",
+    "sex",
+    "age_at_diagnosis_years",
+    "pathologic_stage",
+    "pathologic_t",
+    "pathologic_n",
+    "pathologic_m",
+    "primary_site",
+    "expr_MLH1",
+    "expr_MSH2",
+    "expr_MSH6",
+    "expr_EPCAM",
+    "expr_PIK3CA",
+    "expr_PMS2",
+    "expr_KRAS",
+    "expr_APC",
+    "expr_TP53",
+    "expr_SMAD4",
+    "expr_MKI67",
+    "expr_BRAF",
+    "expr_SMAD2"
+  ],
+  "outcome": "event_death",
+  "scaling_factor": 0.2826528216311635
+}

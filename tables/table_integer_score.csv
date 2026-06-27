@@ -1,0 +1,60 @@
+feature,coefficient,points
+cat__pathologic_n_N2,1.2923766448284026,5
+cat__pathologic_stage_Stage I,-1.0830376217834423,-4
+cat__pathologic_n_N2a,-0.9732115226076951,-3
+cat__pathologic_n_N2b,-0.9457860477451648,-3
+cat__pathologic_n_N1,0.8821503524418418,3
+cat__primary_site_Rectum,-0.8276307051607926,-3
+cat__pathologic_m_M0,-0.7567313740503099,-3
+cat__pathologic_t_T4,0.7252141217993096,3
+cat__pathologic_stage_Stage IIIB,-0.6545700638116991,-2
+num__expr_PIK3CA,0.654417564430129,2
+cat__primary_site_Transverse Colon,0.6475507772714071,2
+cat__pathologic_stage_Stage II,0.644973288275435,2
+num__expr_KRAS,-0.608797888681125,-2
+num__expr_MSH6,-0.550593674036876,-2
+cat__primary_site_Sigmoid Colon,-0.5503101188775973,-2
+cat__pathologic_t_T1,-0.5149932680941844,-2
+cat__pathologic_stage_Stage IIIC,0.4552246332794142,2
+cat__pathologic_m_MX,0.43824895071331604,2
+num__expr_MKI67,0.4334843276185783,2
+cat__pathologic_n_NX,-0.4328849777629742,-2
+cat__pathologic_stage_Stage IV,0.38648741265634484,1
+cat__primary_site_Splenic Flexure,0.37352258289178136,1
+cat__primary_site_Descending Colon,-0.34886108732463783,-1
+num__age_at_diagnosis_years,0.34142322390154006,1
+cat__primary_site_Cecum,0.3409355097514024,1
+num__expr_BRAF,0.33515052723049116,1
+cat__pathologic_n_N1a,0.32704093591712996,1
+cat__primary_site_Ascending Colon,0.3211159064003904,1
+cat__pathologic_stage_Stage IIB,0.2946735600536763,1
+num__expr_MSH2,-0.2826528216311635,-1
+cat__pathologic_t_T3,-0.2769406611559968,-1
+cat__pathologic_t_T4a,0.2662565206514368,1
+num__expr_APC,-0.26432510086090316,-1
+cat__pathologic_m_M1a,0.2534302337654762,1
+cat__pathologic_stage_Stage IIIA,0.252087057683844,1
+cat__pathologic_t_T2,-0.23673751107361685,-1
+cat__pathologic_stage_Stage IIC,-0.20868742760786738,-1
+num__expr_SMAD4,0.2061281758300468,1
+num__expr_MLH1,0.19572345884620293,1
+cat__project_id_TCGA-COAD,0.18458552258524855,1
+cat__pathologic_stage_Stage III,-0.16514258798922285,-1
+cat__primary_site_Hepatic Flexure,0.16260073465116706,1
+cat__project_id_TCGA-READ,-0.15842730149234938,-1
+num__expr_EPCAM,-0.1550391250328266,-1
+cat__pathologic_m_M1,0.14350334671796525,1
+cat__pathologic_stage_Stage IIA,0.13977776714350065,0
+cat__sex_FEMALE,0.10333306693309349,0
+cat__pathologic_n_N0,-0.10170672945058551,0
+cat__primary_site_Rectosigmoid Junction,-0.09276537851021968,0
+cat__pathologic_n_N1c,-0.08456939777281303,0
+num__expr_TP53,-0.08384110370365234,0
+cat__sex_MALE,-0.07717484584019281,0
+num__expr_SMAD2,0.06491444207704009,0
+cat__pathologic_t_T4b,0.06335901896595046,0
+cat__pathologic_n_N1b,0.06274896324475629,0
+cat__pathologic_m_M1b,-0.0522929360535468,0
+cat__pathologic_stage_Stage IVB,-0.0522929360535468,0
+num__expr_PMS2,-0.0176925355186949,0
+cat__pathologic_stage_Stage IVA,0.016665139246465368,0
